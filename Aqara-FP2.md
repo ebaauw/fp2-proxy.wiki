@@ -1,0 +1,96 @@
+After a reset, the Aqara FP2 has no information to join a WiFi network.
+I think advertises itself over BLE, as HomeKit can see it as a pair-able device.
+
+Pairing the FP2 from Apple's Home seems to fail, but pairing from the Aqara app seems to work reliably.
+Upon adding the device in the Aqara app, it runs through the HomeKit pairing dialogues.
+During this setup, the WiFi on the FP2 is configured, and it starts announcing itself as HomeKit accessory over mDNS.
+
+Next, the Aqara app binds the FP2 to the Aqara Internet-of-Things (AIOT) service on the Internet.
+In case this fails, or when the FP2 is removed from the Aqara app, the app will (re-)detect the FP2 on startup, and offer once again to bind it.
+After binding, the FP2 communicates intensively with the AIOT server.
+This traffic is encrypted, and I haven't been able to analyse it.
+The communication between the Aqara app and the FP2 seems to run through this AIOT server, but the HomeKit feature runs locally.
+The zone configuration seems to be stored persistently on the FP2, and survives a device reset.
+
+The HomeKit pairing seems independent from the AIOT binding.
+After _revoking the authorization of Device Privacy Agreement_ in the Aqara app, the FP2 no longer communicates with the IOT service and can no longer be configured from the Aqara app.
+Upon restart, the app (re-)detects the FP2 and offers once again to bind it.
+
+# HomeKit
+Once paired with Homekit, The Aqara FP2 exposes itself to HomeKit as a single WiFi accessory.
+
+It advertises itself over mDNS as a HomeKit accessory.
+The ID (fake MAC address) and port seem to change on reset, as does the four-digit hex number name suffix, used in the mDNS advertisement.
+
+After unpairing the FP2 from HomeKit, it continues to advertise itself over mDNS, now as a pair-able accessory.
+However, if it's not paired within a couple of minutes, it stops advertising, while remaining joined to the WiFi network.
+Consequently, it remains accessible from the Aqara app (as long as it's bound to the AIOT server), but is no longer visible to HomeKit.
+The only way to re-join the FP2 to HomeKit is to reset it.
+
+When both the HomeKit pairing and AIOT binding are removed, the device LED blinks yellow, as after reset.
+
+## Services
+The Aqara FP2 carries the following HomeKit services:
+
+Service | UUID
+-- | --
+[_Accessory Information_](#accessory-information) | `0000003E-0000-1000-8000-0026BB765291`
+[_Protocol Information_](#protocol-information) | `000000A2-0000-1000-8000-0026BB765291`
+[_WiFi Transport_](#wifi-transport) | `0000022A-0000-1000-8000-0026BB765291`
+[_Accessory Runtime Information_](#accessory-runtime-information) | `00000239-0000-1000-8000-0026BB765291`
+[_Firmware Update_](#firmware-update)* | `9715BF53-AB63-4449-8DC7-2785D617390A`
+[_AIOT_](#aiot)* | `F49132D1-12DF-4119-87D3-A93E8D68531E`
+[_Light Sensor_](#light-sensor) | `00000084-0000-1000-8000-0026BB765291`
+[_Occupancy Sensor_](#occupancy-sensor) | `00000086-0000-1000-8000-0026BB765291`
+
+After detection zones have been configured (in the Aqara app), an additional _Occupancy Sensor_ service per zone is exposed.
+
+### _Accessory Information_
+The _Accessory Information_ service is pretty standard:
+
+Charateristic | UUID | type | RWEH | value
+-- | -- | -- | -- | --
+_Identify_ | `00000014-0000-1000-8000-0026BB765291' | bool | w | write-only
+_Manufacturer_ | `00000020-0000-1000-8000-0026BB765291` | string | r | `"Aqara"`
+_Model_ | `00000021-0000-1000-8000-0026BB765291` | string | r | `"PS-S02D"`
+_Name_ | `00000023-0000-1000-8000-0026BB765291` | string | r | `"Presence-Sensor-FP2-XXXX"`
+_Serial Number_ | `00000030-0000-1000-8000-0026BB765291` | string | r | `"54EF44XXXXXX"`<br>(the WiFi MAC address)
+_Firmware Revision_ | `00000052-0000-1000-8000-0026BB765291` | string | r | `"1.1.7"`
+_Hardware Revision_ | `00000053-0000-1000-8000-0026BB765291' | string | rh | `"1.0.0"`
+_Unknown_ | `34AB8811-AC7F-4340-BAC3-FD6A85F9943B` | string | r | `"6.1;6.1"`
+_Product Data_ | `00000220-0000-1000-8000-0026BB765291` | data | r | `xDsGOzOmv1k=`
+
+  ProtocolInformation: '000000A2-0000-1000-8000-0026BB765291',
+  Version: '00000037-0000-1000-8000-0026BB765291',
+
+  WiFiTransport: '0000022A-0000-1000-8000-0026BB765291',
+  CurrentTransport: '0000022B-0000-1000-8000-0026BB765291', // value: true
+  WiFiCapabilities: '0000022C-0000-1000-8000-0026BB765291', // value: 9
+  WiFiConfigurationControl: '0000022D-0000-1000-8000-0026BB765291', // value 0x02020000030400000000
+
+  AccessoryRuntimeInformation: '00000239-0000-1000-8000-0026BB765291',
+  Ping: '0000023C-0000-1000-8000-0026BB765291',
+
+  FirmwareUpdate: '9715BF53-AB63-4449-8DC7-2785D617390A',
+  FirmwareUpdateStatus: '7D943F6A-E052-4E96-A176-D17BF00E32CB', // value: -1
+  FirmwareUpdateUrl: 'A45EFD52-0DB5-4C1A-9727-513FBCD8185F', // write only
+  FirmwareUpdateChecksum: '40F0124A-579D-40E4-865E-0EF6740EA64B', // write only
+  FirmwareVersion: '96BF5F20-2996-4DB6-8D65-0E36314BCB6D', // value: '1.1.7'
+  DeviceModel: '36B7A28B-3200-4783-A3FB-6714F11B1417', // value: 'lumi.motion.agl001'
+  SelectedIotPlatform: 'F5329CB1-A50B-4225-BA9B-331449E7F7A9', // value: 1
+
+  Aiot: 'F49132D1-12DF-4119-87D3-A93E8D68531E',
+  // Name: '00000023-0000-1000-8000-0026BB765291', // value: 'AIOT'
+  AiotCountryDomain: '25D889CB-7135-4A29-B5B4-C1FFD6D2DD5C', // value: 'aiot-coap.aqara.cn'
+  AiotDid: 'C7EECAA7-91D9-40EB-AD0C-FFDDE3143CB9', // value: 'lumi1.54ef44xxxxxx'
+  AiotBindKey: '80FA747E-CB45-45A4-B7BE-AA7D9964859E', // write only
+  AiotBindState: 'C3B8A329-EF0C-4739-B773-E5B7AEA52C71', // value: true
+
+  LightSensor: '00000084-0000-1000-8000-0026BB765291',
+  // Name: '00000023-0000-1000-8000-0026BB765291',
+  CurrentAmbientLightLevel: '0000006B-0000-1000-8000-0026BB765291',
+
+  OccupancySensor: '00000086-0000-1000-8000-0026BB765291',
+  // Name: '00000023-0000-1000-8000-0026BB765291',
+  OccupancyDetected: '00000071-0000-1000-8000-0026BB765291',
+  AqaraIndex: 'C8622A33-826A-4DD3-9BE9-D496361F29BB'
