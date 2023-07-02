@@ -105,7 +105,7 @@ Characteristic | UUID | format | perms | value
 _Name_ | `00000023-0000-1000-8000-0026BB765291` | string | rh | `"AIOT"`
 _Country Domain_* | `25D889CB-7135-4A29-B5B4-C1FFD6D2DD5C` | string | rwh | `"aiot-coap.aqara.cn"`
 _AIOT did_* | `C7EECAA7-91D9-40EB-AD0C-FFDDE3143CB9` | string | rh | `"lumi1.54ef44xxxxxx"`<br>(based on WiFi MAC address)
-_AIOT bindKey_* | `80FA747E-CB45-45A4-B7BE-AA7D9964859E` | string | wh |
+_AIOT bindkey_* | `80FA747E-CB45-45A4-B7BE-AA7D9964859E` | string | wh |
 _AIOT bindstate_* | `C3B8A329-EF0C-4739-B773-E5B7AEA52C71` | bool | rh | `true`
 
 ### _Light Sensor_
