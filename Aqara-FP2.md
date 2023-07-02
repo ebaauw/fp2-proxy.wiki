@@ -2,7 +2,7 @@ After a reset, the Aqara FP2 has no information to join a WiFi network.
 I think advertises itself over BLE, as HomeKit can see it as a pair-able device.
 
 Pairing the FP2 from Apple's Home seems to fail, but pairing from the Aqara app seems to work reliably.
-Upon adding the device in the Aqara app, it runs through the HomeKit pairing dialogues.
+Upon adding the device in the Aqara app (on an iOS device), it runs through the HomeKit pairing dialogues.
 During this setup, the WiFi on the FP2 is configured, and it starts announcing itself as HomeKit accessory over mDNS.
 
 Next, the Aqara app binds the FP2 to the Aqara Internet-of-Things (AIOT) service on the Internet.
@@ -75,6 +75,8 @@ Characteristic | UUID | format | perms | value
 _Current Transport_ | `0000022B-0000-1000-8000-0026BB765291` | bool | w | `true`
 _WiFi Capabilities_ | `0000022C-0000-1000-8000-0026BB765291` | uint32 | r | `9`
 _WiFi Configuration Control_ | `0000022D-0000-1000-8000-0026BB765291` | tlv8 | rwe |
+
+I think this service is used while pairing the device to HomeKit, to set the WiFi configuration.
 
 ### _Accessory Runtime Information_
 The standard _Accessory Runtime Information_ service carries the following characteristic:
