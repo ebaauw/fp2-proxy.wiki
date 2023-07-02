@@ -46,9 +46,9 @@ Service | UUID
 After detection zones have been configured (in the Aqara app), an additional _Occupancy Sensor_ service per zone is exposed.
 
 ### _Accessory Information_
-The _Accessory Information_ service is pretty standard:
+The standard _Accessory Information_ service carries the following characteristics:
 
-Charateristic | UUID | type | RWEH | value
+Characteristic | UUID | type | RWEH | value
 -- | -- | -- | -- | --
 _Identify_ | `00000014-0000-1000-8000-0026BB765291' | bool | w | write-only
 _Manufacturer_ | `00000020-0000-1000-8000-0026BB765291` | string | r | `"Aqara"`
@@ -57,19 +57,31 @@ _Name_ | `00000023-0000-1000-8000-0026BB765291` | string | r | `"Presence-Sensor
 _Serial Number_ | `00000030-0000-1000-8000-0026BB765291` | string | r | `"54EF44XXXXXX"`<br>(the WiFi MAC address)
 _Firmware Revision_ | `00000052-0000-1000-8000-0026BB765291` | string | r | `"1.1.7"`
 _Hardware Revision_ | `00000053-0000-1000-8000-0026BB765291' | string | rh | `"1.0.0"`
-_Unknown_ | `34AB8811-AC7F-4340-BAC3-FD6A85F9943B` | string | r | `"6.1;6.1"`
+_Unknown_* | `34AB8811-AC7F-4340-BAC3-FD6A85F9943B` | string | r | `"6.1;6.1"`
 _Product Data_ | `00000220-0000-1000-8000-0026BB765291` | data | r | `xDsGOzOmv1k=`
 
-  ProtocolInformation: '000000A2-0000-1000-8000-0026BB765291',
-  Version: '00000037-0000-1000-8000-0026BB765291',
+### _Protocol Information_
+The standard _Protocol Information_ service carries the following characteristic:
 
-  WiFiTransport: '0000022A-0000-1000-8000-0026BB765291',
-  CurrentTransport: '0000022B-0000-1000-8000-0026BB765291', // value: true
-  WiFiCapabilities: '0000022C-0000-1000-8000-0026BB765291', // value: 9
-  WiFiConfigurationControl: '0000022D-0000-1000-8000-0026BB765291', // value 0x02020000030400000000
+Characteristic | UUID | type | RWEH | value
+-- | -- | -- | -- | --
+_Version_ | `00000037-0000-1000-8000-0026BB765291` | string | r | `"1.1.0"`
 
-  AccessoryRuntimeInformation: '00000239-0000-1000-8000-0026BB765291',
-  Ping: '0000023C-0000-1000-8000-0026BB765291',
+### _WiFi Transport_
+The standard _WiFi Transport_ service carries the following characteristics:
+
+Characteristic | UUID | type | RWEH | value
+-- | -- | -- | -- | --
+_Current Transport_ | `0000022B-0000-1000-8000-0026BB765291` | bool | w | `true`
+_WiFi Capabilities_ | `0000022C-0000-1000-8000-0026BB765291` | uint32 | r | `9`
+_WiFi Configuration Control_ | `0000022D-0000-1000-8000-0026BB765291` | tlv8 | rwe |
+
+### _Accessory Runtime Information_
+The standard _Accessory Runtime Information_ service carries the following characteristic:
+
+Characteristic | UUID | type | RWEH | value
+-- | -- | -- | -- | --
+_Ping_ | `0000023C-0000-1000-8000-0026BB765291` | data | r |
 
   FirmwareUpdate: '9715BF53-AB63-4449-8DC7-2785D617390A',
   FirmwareUpdateStatus: '7D943F6A-E052-4E96-A176-D17BF00E32CB', // value: -1
