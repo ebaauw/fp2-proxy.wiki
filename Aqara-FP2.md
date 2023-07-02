@@ -48,7 +48,7 @@ After detection zones have been configured (in the Aqara app), an additional _Oc
 ### _Accessory Information_
 The standard _Accessory Information_ service carries the following characteristics:
 
-Characteristic | UUID | type | RWEH | value
+Characteristic | UUID | format | perms | value
 -- | -- | -- | -- | --
 _Identify_ | `00000014-0000-1000-8000-0026BB765291' | bool | w | write-only
 _Manufacturer_ | `00000020-0000-1000-8000-0026BB765291` | string | r | `"Aqara"`
@@ -63,14 +63,14 @@ _Product Data_ | `00000220-0000-1000-8000-0026BB765291` | data | r | `xDsGOzOmv1
 ### _Protocol Information_
 The standard _Protocol Information_ service carries the following characteristic:
 
-Characteristic | UUID | type | RWEH | value
+Characteristic | UUID | format | perms | value
 -- | -- | -- | -- | --
 _Version_ | `00000037-0000-1000-8000-0026BB765291` | string | r | `"1.1.0"`
 
 ### _WiFi Transport_
 The standard _WiFi Transport_ service carries the following characteristics:
 
-Characteristic | UUID | type | RWEH | value
+Characteristic | UUID | format | perms | value
 -- | -- | -- | -- | --
 _Current Transport_ | `0000022B-0000-1000-8000-0026BB765291` | bool | w | `true`
 _WiFi Capabilities_ | `0000022C-0000-1000-8000-0026BB765291` | uint32 | r | `9`
@@ -79,30 +79,48 @@ _WiFi Configuration Control_ | `0000022D-0000-1000-8000-0026BB765291` | tlv8 | r
 ### _Accessory Runtime Information_
 The standard _Accessory Runtime Information_ service carries the following characteristic:
 
-Characteristic | UUID | type | RWEH | value
+Characteristic | UUID | format | perms | value
 -- | -- | -- | -- | --
 _Ping_ | `0000023C-0000-1000-8000-0026BB765291` | data | r |
 
-  FirmwareUpdate: '9715BF53-AB63-4449-8DC7-2785D617390A',
-  FirmwareUpdateStatus: '7D943F6A-E052-4E96-A176-D17BF00E32CB', // value: -1
-  FirmwareUpdateUrl: 'A45EFD52-0DB5-4C1A-9727-513FBCD8185F', // write only
-  FirmwareUpdateChecksum: '40F0124A-579D-40E4-865E-0EF6740EA64B', // write only
-  FirmwareVersion: '96BF5F20-2996-4DB6-8D65-0E36314BCB6D', // value: '1.1.7'
-  DeviceModel: '36B7A28B-3200-4783-A3FB-6714F11B1417', // value: 'lumi.motion.agl001'
-  SelectedIotPlatform: 'F5329CB1-A50B-4225-BA9B-331449E7F7A9', // value: 1
+### _Firmware Update_
+The custom _Firmware Update_ service carries the following characteristics:
 
-  Aiot: 'F49132D1-12DF-4119-87D3-A93E8D68531E',
-  // Name: '00000023-0000-1000-8000-0026BB765291', // value: 'AIOT'
-  AiotCountryDomain: '25D889CB-7135-4A29-B5B4-C1FFD6D2DD5C', // value: 'aiot-coap.aqara.cn'
-  AiotDid: 'C7EECAA7-91D9-40EB-AD0C-FFDDE3143CB9', // value: 'lumi1.54ef44xxxxxx'
-  AiotBindKey: '80FA747E-CB45-45A4-B7BE-AA7D9964859E', // write only
-  AiotBindState: 'C3B8A329-EF0C-4739-B773-E5B7AEA52C71', // value: true
+Characteristic | UUID | format | perms | value
+-- | -- | -- | -- | --
+_Firmware Update Status_* | `7D943F6A-E052-4E96-A176-D17BF00E32CB` | int | reh | `-1`
+_Firmware Update URL_* | `A45EFD52-0DB5-4C1A-9727-513FBCD8185F` | string | wh
+_Firmware Update Checksum_* | `40F0124A-579D-40E4-865E-0EF6740EA64B` | string | wh
+_Firmware Version_* | `96BF5F20-2996-4DB6-8D65-0E36314BCB6D` | string | rh | `"1.1.7`"
+_Device Model_* | `36B7A28B-3200-4783-A3FB-6714F11B1417` | string | rh | `"lumi.motion.agl001"`
+_Selected IoT Platform_* | `F5329CB1-A50B-4225-BA9B-331449E7F7A9` | uint8 | rh | `1`
 
-  LightSensor: '00000084-0000-1000-8000-0026BB765291',
-  // Name: '00000023-0000-1000-8000-0026BB765291',
-  CurrentAmbientLightLevel: '0000006B-0000-1000-8000-0026BB765291',
+### _AIOT_
+The custom _AIOT_ service carries the following characteristics:
 
-  OccupancySensor: '00000086-0000-1000-8000-0026BB765291',
-  // Name: '00000023-0000-1000-8000-0026BB765291',
-  OccupancyDetected: '00000071-0000-1000-8000-0026BB765291',
-  AqaraIndex: 'C8622A33-826A-4DD3-9BE9-D496361F29BB'
+Characteristic | UUID | format | perms | value
+-- | -- | -- | -- | --
+_Name_ | `00000023-0000-1000-8000-0026BB765291` | string | rh | `"AIOT"`
+_Country Domain_* | `25D889CB-7135-4A29-B5B4-C1FFD6D2DD5C` | string | rwh | `"aiot-coap.aqara.cn"`
+_AIOT did_* | `C7EECAA7-91D9-40EB-AD0C-FFDDE3143CB9` | string | rh | `"lumi1.54ef44xxxxxx"`<br>(based on WiFi MAC address)
+_AIOT bindKey_* | `80FA747E-CB45-45A4-B7BE-AA7D9964859E` | string | wh |
+_AIOT bindstate_* | `C3B8A329-EF0C-4739-B773-E5B7AEA52C71` | bool | rh | `true`
+
+### _Light Sensor_
+The standard _Light Sensor_ service carries the following characteristics:
+
+Characteristic | UUID | format | perms | value
+-- | -- | -- | -- | --
+_Name_ | `00000023-0000-1000-8000-0026BB765291` | string | r
+_Current Ambient Light Level_ | `0000006B-0000-1000-8000-0026BB765291`| float | re
+
+### _Occupancy Sensor_
+The standard _Occupancy Sensor_ services carry the following characteristics:
+
+Characteristic | UUID | format | perms | value
+-- | -- | -- | -- | --
+_Name_ | `00000023-0000-1000-8000-0026BB765291` | string | r
+_Occupancy Detected_ | `00000071-0000-1000-8000-0026BB765291` | uint8 | re
+_Sensor Index_* | `C8622A33-826A-4DD3-9BE9-D496361F29BB` | uint8 | rh
+
+The _Sensor Index_ is `0` for the main sensor and the zone number for sensors corresponding to detection zones.
