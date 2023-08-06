@@ -50,13 +50,13 @@ The standard _Accessory Information_ service carries the following characteristi
 
 Characteristic | UUID | format | perms | value
 -- | -- | -- | -- | --
-_Identify_ | `00000014-0000-1000-8000-0026BB765291' | bool | w | write-only
+_Identify_ | `00000014-0000-1000-8000-0026BB765291` | bool | w | write-only
 _Manufacturer_ | `00000020-0000-1000-8000-0026BB765291` | string | r | `"Aqara"`
 _Model_ | `00000021-0000-1000-8000-0026BB765291` | string | r | `"PS-S02D"`
 _Name_ | `00000023-0000-1000-8000-0026BB765291` | string | r | `"Presence-Sensor-FP2-XXXX"`
 _Serial Number_ | `00000030-0000-1000-8000-0026BB765291` | string | r | `"54EF44XXXXXX"`<br>(the WiFi MAC address)
 _Firmware Revision_ | `00000052-0000-1000-8000-0026BB765291` | string | r | `"1.1.7"`
-_Hardware Revision_ | `00000053-0000-1000-8000-0026BB765291' | string | rh | `"1.0.0"`
+_Hardware Revision_ | `00000053-0000-1000-8000-0026BB765291` | string | rh | `"1.0.0"`
 _Unknown_* | `34AB8811-AC7F-4340-BAC3-FD6A85F9943B` | string | r | `"6.1;6.1"`
 _Product Data_ | `00000220-0000-1000-8000-0026BB765291` | data | r | `xDsGOzOmv1k=`
 
